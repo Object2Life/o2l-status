@@ -8,7 +8,7 @@
 # check; the other requests of the component and the synthetic chat turns are not expressed in this
 # file (status/README.md, "Probes").
 owner: Object2Life
-repo: status
+repo: o2l-status
 
 sites:
   # Dashboard: first of its two requests. The second (the first hashed /assets/*.js) is ours.
@@ -53,6 +53,7 @@ skipGeneratingWebsite: true
 # them out; only incidents written by us are shown (status/README.md).
 assignees:
   - gppinheiro
+  - lucas-couto
 
 # commitMessages.statusChange is deliberately NOT set. Upptime does not interpolate "{{ }}": it
 # builds the message from $EMOJI, $SITE_NAME, $STATUS, ... and reads each site's state from the
