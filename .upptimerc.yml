@@ -1,31 +1,60 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# Upptime configuration for status.o2l.ai (E4). This file is copied into the dedicated Upptime
+# repository (see status/README.md): the monitor runs on GitHub Actions, outside the platform's
+# infrastructure, so the page stays up and shows the failure when the platform is down.
+#
+# Upptime is used as the monitor only, unforked. Its generated website is replaced by our own static
+# site, and the five states, the roll-up and the "2 runs to change" rule live in our build, not here
+# (ADR-110). Upptime checks ONE URL per site, so each component below lists the one URL Upptime can
+# check; the other requests of the component and the synthetic chat turns are not expressed in this
+# file (status/README.md, "Probes").
+owner: Object2Life
+repo: status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  # Dashboard: first of its two requests. The second (the first hashed /assets/*.js) is ours.
+  - name: Dashboard
+    slug: dashboard
+    url: https://app.o2l.ai/
+    expectedStatusCodes: [200]
+    maxResponseTime: 5000
+    __dangerous__body_down_if_text_missing: '<div id="root">'
+  # API: the readiness half. The QR short-code check (302) is not an Upptime check.
+  - name: API
+    slug: api
+    url: https://api.o2l.ai/health/ready
+    expectedStatusCodes: [200]
+    maxResponseTime: 5000
+    __dangerous__body_degraded: '"status":"degraded"'
+  # Live Chat: only the widget.js request. The public agent config and the synthetic chat turns
+  # are not an Upptime check; the turns run in a separate workflow every 15 minutes.
+  - name: Live Chat
+    slug: live-chat
+    url: https://cloud.o2l.ai/widget/v1/widget.js
+    expectedStatusCodes: [200]
+    maxResponseTime: 5000
+  # Knowledge Base ingestion: the gateway's relay to the internal worker (ADR-106).
+  - name: Knowledge Base Ingestion
+    slug: knowledge-base-ingestion
+    url: https://api.o2l.ai/health/ready/ingestion
+    expectedStatusCodes: [200]
+    maxResponseTime: 5000
+    __dangerous__body_degraded: '"status":"degraded"'
 
-status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
-  navbar:
-    - title: Status
-      href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+# Every 5 minutes, the minimum GitHub Actions allows (best effort: a run can start late).
+# Response time stays at Upptime's daily default.
+workflowSchedule:
+  uptime: "*/5 * * * *"
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+# Our own static site replaces Upptime's website. The custom domain (status.o2l.ai) is not set here:
+# it lives in the CNAME file of the deploy that publishes our site.
+skipGeneratingWebsite: true
+
+# Upptime's automatic issues are assigned to these people. They are public and the page filters
+# them out; only incidents written by us are shown (status/README.md).
+assignees:
+  - gppinheiro
+
+# commitMessages.statusChange is deliberately NOT set. Upptime does not interpolate "{{ }}": it
+# builds the message from $EMOJI, $SITE_NAME, $STATUS, ... and reads each site's state from the
+# first word of the latest commit message (up, degraded, or anything else = down). A custom
+# template would make every component read "down".
