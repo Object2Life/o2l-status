@@ -1,0 +1,78 @@
+[
+  {
+    "name": "Dashboard",
+    "url": "https://app.o2l.ai/",
+    "icon": "https://icons.duckduckgo.com/ip3/app.o2l.ai.ico",
+    "slug": "dashboard",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 805,
+    "timeDay": 805,
+    "timeWeek": 805,
+    "timeMonth": 805,
+    "timeYear": 805,
+    "dailyMinutesDown": {}
+  },
+  {
+    "name": "API",
+    "url": "https://api.o2l.ai/health/ready",
+    "icon": "https://icons.duckduckgo.com/ip3/api.o2l.ai.ico",
+    "slug": "api",
+    "status": "down",
+    "uptime": "36.86%",
+    "uptimeDay": "36.86%",
+    "uptimeWeek": "36.86%",
+    "uptimeMonth": "36.86%",
+    "uptimeYear": "36.86%",
+    "time": 631,
+    "timeDay": 631,
+    "timeWeek": 631,
+    "timeMonth": 631,
+    "timeYear": 631,
+    "dailyMinutesDown": {
+      "2026-12-02": 0
+    }
+  },
+  {
+    "name": "Live Chat",
+    "url": "https://cloud.o2l.ai/widget/v1/widget.js",
+    "icon": "https://icons.duckduckgo.com/ip3/cloud.o2l.ai.ico",
+    "slug": "live-chat",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 84,
+    "timeDay": 84,
+    "timeWeek": 84,
+    "timeMonth": 84,
+    "timeYear": 84,
+    "dailyMinutesDown": {}
+  },
+  {
+    "name": "Knowledge Base Ingestion",
+    "url": "https://api.o2l.ai/health/ready/ingestion",
+    "icon": "https://icons.duckduckgo.com/ip3/api.o2l.ai.ico",
+    "slug": "knowledge-base-ingestion",
+    "status": "down",
+    "uptime": "62.89%",
+    "uptimeDay": "62.89%",
+    "uptimeWeek": "62.89%",
+    "uptimeMonth": "62.89%",
+    "uptimeYear": "62.89%",
+    "time": 226,
+    "timeDay": 226,
+    "timeWeek": 226,
+    "timeMonth": 226,
+    "timeYear": 226,
+    "dailyMinutesDown": {
+      "2026-12-02": 0
+    }
+  }
+]
