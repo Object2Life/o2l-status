@@ -1,0 +1,63 @@
+# Builds status.o2l.ai (our own static site, not Upptime's) and deploys it to GitHub Pages.
+# Not an Upptime workflow: Upptime's template update rewrites only its own files.
+# Pages must be set to deploy from "GitHub Actions" (Settings > Pages > Source).
+name: Status site
+on:
+  workflow_run:
+    workflows: ["Uptime CI", "Status probe"]
+    types: [completed]
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled, deleted, transferred]
+  issue_comment:
+    types: [created, edited, deleted]
+  push:
+    branches: [master]
+    paths:
+      - "site/**"
+      - "incident_authors.txt"
+      - ".github/workflows/status-site.yml"
+  # Safety net if an event is missed.
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+  actions: read
+concurrency:
+  group: status-site
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Full history: the build reads every change Upptime committed to history/*.yml.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: master
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: node --test 'site/test/*.test.mjs' 'probe/*.test.mjs' '.github/scripts/*.test.mjs'
+      - run: node site/src/build.mjs --out _site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
