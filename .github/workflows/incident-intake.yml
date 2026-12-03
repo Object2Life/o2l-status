@@ -1,0 +1,26 @@
+# Labels and locks incidents opened from the Incident issue form by an author on
+# incident_authors.txt (status/README.md in Object2Life/object2life, "Incidents").
+# Not an Upptime workflow: Upptime's template update rewrites only its own files.
+name: Incident intake
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The default branch's own files: the issue cannot change what runs here.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            incident_authors.txt
+            .github/scripts
+      - run: node .github/scripts/incident_intake.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

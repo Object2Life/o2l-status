@@ -1,0 +1,8 @@
+# GitHub logins allowed to write incidents on status.o2l.ai, one per line.
+# The intake workflow labels and locks only their incident issues, and the page counts
+# an incident issue and its updates only when the author is listed here. Anyone else's
+# issue or comment is ignored, so an outsider can never post what looks like an official
+# update. Changing this file is a reviewed change: add or remove a login by pull request.
+gppinheiro
+lucas-couto
+PauloAntonyAlmeida-O2L

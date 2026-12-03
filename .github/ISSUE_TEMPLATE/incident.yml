@@ -1,0 +1,42 @@
+name: Incident
+description: Post an incident on status.o2l.ai. Public the moment it is submitted.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is public as soon as you submit it**, and there is no draft: keep the first post short. English only.
+        The title above is the incident's title. Only logins in `incident_authors.txt` can post an incident; the
+        intake workflow then labels and locks the issue. Post later updates as comments that start with
+        `Investigating`, `Identified`, `Monitoring` or `Resolved` (a `Resolved` comment closes the incident).
+  - type: dropdown
+    id: components
+    attributes:
+      label: Affected components
+      multiple: true
+      options:
+        - Dashboard
+        - API
+        - Live Chat
+        - Knowledge Base Ingestion
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      description: The worst state you are declaring. The page shows the worse of this and what the automated checks see.
+      options:
+        - Degraded Performance
+        - Partial Outage
+        - Major Outage
+        - Under Maintenance
+    validations:
+      required: true
+  - type: textarea
+    id: update
+    attributes:
+      label: First update
+      description: Stage Investigating. Fill in the braces.
+      value: "We are investigating a problem with **{component}**. Some customers may see {symptom}. Next update in {minutes} minutes."
+    validations:
+      required: true
