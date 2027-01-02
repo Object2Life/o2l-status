@@ -1,0 +1,56 @@
+{
+  "runs": ["2026-12-03T13:50:00Z", "2026-12-03T13:55:00Z"],
+  "issues": [
+    {
+      "issue": {
+        "number": 12,
+        "title": "Live Chat replies are failing for Claude agents",
+        "html_url": "https://github.com/Object2Life/o2l-status/issues/12",
+        "state": "open",
+        "user": { "login": "gppinheiro" },
+        "labels": [{ "name": "incident" }, { "name": "component:live-chat" }, { "name": "status:partial-outage" }],
+        "body": "We are investigating a problem with **Live Chat**. Some customers may see agents that use Claude stop replying. Next update in 30 minutes.",
+        "created_at": "2026-12-03T12:40:00Z",
+        "closed_at": null,
+        "comments": 3
+      },
+      "comments": [
+        { "user": { "login": "lucas-couto" }, "created_at": "2026-12-03T13:05:00Z", "body": "Identified: the model provider is returning errors for a share of requests. We are routing around it." },
+        { "user": { "login": "someone-else" }, "created_at": "2026-12-03T13:10:00Z", "body": "Resolved <script>alert(1)</script>" },
+        { "user": { "login": "gppinheiro" }, "created_at": "2026-12-03T13:35:00Z", "body": "Monitoring. A fix is live and replies are recovering. We are watching error rates." }
+      ]
+    },
+    {
+      "issue": {
+        "number": 9,
+        "title": "Knowledge Base uploads delayed",
+        "html_url": "https://github.com/Object2Life/o2l-status/issues/9",
+        "state": "closed",
+        "user": { "login": "PauloAntonyAlmeida-O2L" },
+        "labels": [{ "name": "incident" }, { "name": "component:knowledge-base-ingestion" }, { "name": "status:degraded-performance" }],
+        "body": "We are investigating slow processing of new Knowledge Base documents.",
+        "created_at": "2026-11-28T09:12:00Z",
+        "closed_at": "2026-11-28T10:20:00Z",
+        "comments": 1
+      },
+      "comments": [
+        { "user": { "login": "PauloAntonyAlmeida-O2L" }, "created_at": "2026-11-28T10:20:00Z", "body": "Resolved: the backlog has cleared and new documents are processed within the usual time." }
+      ]
+    },
+    {
+      "issue": {
+        "number": 3,
+        "title": "🟥 API is down",
+        "html_url": "https://github.com/Object2Life/o2l-status/issues/3",
+        "state": "open",
+        "user": { "login": "upptime-bot" },
+        "labels": [{ "name": "status" }, { "name": "api" }],
+        "body": "In 5d2b3a1, API was down.",
+        "created_at": "2026-12-02T20:18:46Z",
+        "closed_at": null,
+        "comments": 0
+      },
+      "comments": []
+    }
+  ]
+}
